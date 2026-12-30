@@ -3,557 +3,437 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lukas Janušauskas</title>
+    <title>Lukas Janušauskas – Data Scientist and Engineer</title>
+    <meta name="description" content="Portfolio of Lukas Janušauskas: personal projects, university projects, research papers and work experience in data science and data engineering.">
+    <!--
+        PLACEHOLDERS: everything you still need to fill in is marked with class="todo"
+        and shows up highlighted in yellow on the page. Search for "todo" to find them all.
+        Replace the whole <span class="todo">...</span> with your text, or delete the line.
+    -->
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #222222;
+            --panel: #2a2a2a;
+            --line: #444444;
+            --text: #dddddd;
+            --muted: #b3b3b3;
+            --link: #9cc4ff;
         }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #222222;
-            color: #DDDDDD;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
-            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+        a { color: var(--link); text-underline-offset: 3px; }
+        a:hover { color: #ffffff; }
+        a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+        img { display: block; max-width: 100%; }
+
+        .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+        /* Placeholders */
+        .todo {
+            background: #ffe58a;
+            color: #222222;
+            padding: 1px 6px;
+            border-radius: 3px;
         }
 
         /* Navigation */
         nav {
-            position: fixed;
+            position: sticky;
             top: 0;
-            width: 100%;
-            background-color: #222222;
-            z-index: 1000;
-            border-bottom: 1px solid #DDDDDD;
+            z-index: 10;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
         }
 
-        .nav-container {
+        nav ul {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: #DDDDDD;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 28px;
             list-style: none;
-            gap: 40px;
+            padding: 14px 0;
         }
 
-        .nav-links a {
-            text-decoration: none;
-            color: #DDDDDD;
-            font-weight: 500;
-            position: relative;
-            transition: color 0.3s ease;
-        }
+        nav a { color: var(--text); text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: #DDDDDD;
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            background-color: #222222;
-        }
-
-        .hero-content {
+        /* About me */
+        .about {
             display: grid;
-            gap: 60px;
+            grid-template-columns: 240px 1fr;
+            gap: 48px;
             align-items: center;
-            margin: auto;
+            padding: 72px 0;
         }
 
-        .hero-text {
-            margin: auto;
-            width: 75%;
-            text-align: center;
+        /* The photo has a transparent background, so the frame gives it a light one */
+        .photo {
+            width: 240px;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #c9ced3;
         }
 
-        .hero-text h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            margin: auto;
-            line-height: 1.1;
-            color: #DDDDDD;
-        }
+        .photo img { width: 150%; max-width: none; margin: 6px 0 0 -18%; }
 
-        .hero-text .subtitle {
-            font-size: 1.5rem;
-            color: #BBBBBB;
-            margin-bottom: 30px;
-        }
-
-        .hero-text p {
-            font-size: 1.1rem;
-            margin-bottom: 40px;
-            color: #DDDDDD;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background-color: #DDDDDD;
-            color: #222222;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .cta-button:hover {
-            background-color: #FFFFFF;
-            transform: translateY(-2px);
-        }
-
-        .hero-visual {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .data-viz {
-            width: 400px;
-            height: 300px;
-            border: 2px solid #DDDDDD;
-            position: relative;
-            background-color: #222222;
-        }
-
-        .chart-bars {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            display: flex;
-            align-items: end;
-            gap: 10px;
-            height: 200px;
-        }
-
-        .bar {
-            background-color: #DDDDDD;
-            width: 30px;
-        }
-
-        .bar:nth-child(1) { height: 60%; }
-        .bar:nth-child(2) { height: 80%; }
-        .bar:nth-child(3) { height: 45%; }
-        .bar:nth-child(4) { height: 90%; }
-        .bar:nth-child(5) { height: 70%; }
+        .about h1 { font-size: 2.75rem; line-height: 1.15; color: #ffffff; }
+        .about .role { font-size: 1.25rem; color: var(--muted); margin-bottom: 18px; }
+        .about p { max-width: 60ch; margin-bottom: 14px; }
+        .about .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
 
         /* Sections */
-        .section {
-            padding: 50px 0;
+        section { padding: 56px 0; border-top: 1px solid var(--line); }
+        h2 { font-size: 2rem; line-height: 1.2; color: #ffffff; margin-bottom: 8px; }
+        h3 { font-size: 1.25rem; line-height: 1.35; color: #ffffff; }
+        .intro { color: var(--muted); max-width: 68ch; margin-bottom: 32px; }
+        .subhead { margin: 40px 0 16px; }
+        .meta { color: var(--muted); font-size: 0.95rem; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 24px;
         }
 
-        .section-title {
-            font-size: 3rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 60px;
-            position: relative;
-            color: #DDDDDD;
+        .card .shot {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: 0 0;
+            border-radius: 4px;
         }
 
-        .section-title::after {
+        .card .shot.whole { object-fit: contain; object-position: center; background: #ffffff; padding: 8px; }
+        .card .more { margin-top: auto; }
+        .tools { color: var(--muted); font-size: 0.95rem; }
+        .tools b { color: var(--text); font-weight: 600; }
+
+        /* Research */
+        .research { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+        .research p { margin-bottom: 14px; }
+        figure img { border-radius: 6px; }
+        figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 10px; }
+
+        .timeline { list-style: none; border-left: 2px solid var(--line); margin-left: 6px; }
+        .timeline li { position: relative; padding: 0 0 24px 26px; }
+        .timeline li:last-child { padding-bottom: 0; }
+        .timeline li::before {
             content: '';
             position: absolute;
-            width: 100px;
-            height: 3px;
-            background-color: #DDDDDD;
-            bottom: -20px;
-            left: 50%;
-            transform: translateX(-50%);
+            left: -8px;
+            top: 7px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--link);
         }
+        .timeline li.open::before { background: var(--bg); border: 2px solid var(--link); }
+        .timeline .when { color: var(--muted); font-size: 0.95rem; }
 
-        /* About Section */
-        .about-content {
-            margin-bottom: 100px;
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 60px;
-            align-items: center;
-        }
+        .papers { list-style: none; display: grid; gap: 16px; }
+        .papers li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px 24px; }
 
-        .about-image {
-            width: 300px;
-            height: 300px;
-            background-color: #DDDDDD;
-            border-radius: 10px;
-            position: relative;
-            overflow: hidden;
-        }
+        /* Experience */
+        .job { display: grid; grid-template-columns: 190px 1fr; gap: 8px 32px; margin-bottom: 32px; }
+        .job ul { padding-left: 20px; margin-top: 8px; }
+        .job li { margin-bottom: 6px; max-width: 70ch; }
+        .job p { max-width: 70ch; }
 
-        .about-text h3 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: #DDDDDD;
-        }
-
-        .about-text p {
-            margin-bottom: 20px;
-            color: #BBBBBB;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .skill {
-            background-color: #DDDDDD;
-            color: #222222;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        /* Projects Section */
-        .projects {
-            margin-bottom: 100px;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
-        }
-
-        .project-card {
-            background-color: #222222;
-            border: 2px solid #DDDDDD;
-            padding: 30px;
-            transition: transform 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .project-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            color: #DDDDDD;
-        }
-
-        .project-card p {
-            color: #BBBBBB;
-            margin-bottom: 20px;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .tech-tag {
-            background-color: #333333;
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            color: #DDDDDD;
-        }
-
-        .project-link {
-            color: #DDDDDD;
-            text-decoration: none;
-            font-weight: 600;
-            border-bottom: 2px solid #DDDDDD;
-            transition: all 0.3s ease;
-        }
-
-        .project-link:hover {
-            background-color: #DDDDDD;
-            color: #222222;
-            padding: 5px 10px;
-            border-radius: 3px;
-        }
-
-        /* Contact Section */
-        .contact-content {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-content p {
-            font-size: 1.2rem;
-            margin-bottom: 40px;
-            color: #BBBBBB;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 500;
-            color: #DDDDDD;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-
-        .contact-links a {
-            color: #DDDDDD;
-            text-decoration: none;
-            font-weight: 600;
-            padding: 10px 20px;
-            border: 2px solid #DDDDDD;
-            transition: all 0.3s ease;
-        }
-
-        #contact{
-            background-color: #1A1A1A;
-        }
-
-        .contact-links a:hover {
-            background-color: #DDDDDD;
-            color: #222222;
-        }
+        .skills { display: grid; grid-template-columns: 190px 1fr; gap: 10px 32px; }
+        .skills dt { color: var(--muted); }
 
         /* Footer */
-        footer {
-            color: #DDDDDD;
-            text-align: center;
-            padding: 40px 0;
-        }
+        footer { background: #1a1a1a; border-top: 1px solid var(--line); padding: 48px 0; }
+        footer .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 20px; }
+        footer h3 { font-size: 1rem; margin-bottom: 8px; }
+        footer ul { list-style: none; }
+        footer li { margin-bottom: 6px; overflow-wrap: anywhere; }
+        .credit { color: var(--muted); font-size: 0.95rem; margin-top: 32px; }
 
-        /* Responsive Design */
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .contact-info {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            #navbar {
-                visibility: hidden;
-            }
-
-            .about-image {
-                visibility: hidden;
-                height: 0;
-            }
-
-            .skills {
-                justify-content: center;
-            }
+            .about { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
+            .photo { width: 180px; height: 210px; }
+            nav { position: static; }
+            html { scroll-padding-top: 16px; }
+            .about h1 { font-size: 2.1rem; }
+            nav ul { gap: 4px 18px; }
+            section { padding: 40px 0; }
+            .grid, .research, footer .cols { grid-template-columns: 1fr; }
+            .job, .skills { grid-template-columns: 1fr; gap: 2px; }
+            .skills dd { margin-bottom: 12px; }
         }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
+    <nav aria-label="Main">
         <div class="container">
-            <div class="nav-container">
-                <a href="#home" class="logo">Lukas Janušauskas</a>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
+            <ul>
+                <li><a href="#about">About me</a></li>
+                <li><a href="#projects">Personal projects</a></li>
+                <li><a href="#university">University projects</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Lukas Janušauskas</h1>
-                    <div class="subtitle">Data Scientist</div>
-                    <p>Transforming complex data into actionable insights through analytics and machine learning.</p>
-                    <div style="display: flex; flex-direction: row; gap: 10px; justify-content: center;">
-                        <a href="#projects" class="cta-button">View My Work</a>
-                        <a href="#contact" class="cta-button">Contact Me</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section" id="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-image"></div>
-                <div clas="about-text">
-                    <h3>Passionate about data-driven solutions</h3>
-                    <p>I’m a data science student with a passion for machine learning and data analysis. I bring to the table experience, strong communication skills and a great work ethic coupled with passion for data science. </p>
-                    <p>I have experience in machine learning research, working with a Vilnius University researcher. The theme of the project is maritime anomaly detection. I used <b>XGBoost</b> and <b>LSTM</b> architectures to create a confidence-interval based anomaly detection model, using quantile loss as the objecctive function.</p>
-                    <div class="skills">
-                        <span class="skill">Python</span>
-                        <span class="skill">R</span>
-                        <span class="skill">SQL</span>
-                        <span class="skill">Machine Learning</span>
-                        <span class="skill">TensorFlow</span>
-                        <span class="skill">Tableau</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="section projects" id="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3>Maritime anomaly detection project</h3>
-                    <p>I am currently helping to develop an anomaly detection system, that would detect anomalous movement in cargo ships. The basic idea is to use confidence interval models, utilizing quantile regression, to produce an anomaly score. </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">PySpark</span>
-                        <span class="tech-tag">XGBoost</span>
-                        <span class="tech-tag">Scikit-learn</span>
-                    </div>
-                    <a href="#contact" class="project-link">Contact me for more info→</a>
-                </div>
-                <div class="project-card">
-                    <h3>European education analysis</h3>
-                    <p>In this project I analyze the relationship between education indicators and socio-economic outcomes across European countries. 
-                    Take a look at this project, if you want to see how I go from data collection to actionable insights and dashboarding and utilize both statistical analysis and state of the art tools.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">PowerBI</span>
-                        <span class="tech-tag">Data modelling (Kimball)</span>
-                        <span class="tech-tag">Pandas</span>
-                    </div>
-                    <a href="education-project/education-project.html" class="project-link">View Project →</a>
-                </div>
-                <div class="project-card">
-                    <h3>FOREX data engineering project</h3>
-                    <p>Created an ELT pipeline to collect and update spot foreign exchange rates and macroeconomic data for a regression model and an interactive dashboard.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Airflow</span>
-                        <span class="tech-tag">XGBoost</span>
-                        <span class="tech-tag">Plotly+Dash</span>
-                        <span class="tech-tag">Docker</span>
-                    </div>
-                    <a href="https://github.com/lukasjanusauskas/forex" class="project-link">View Project →</a>
-                </div>
-                <!--
-                <div class="project-card">
-                    <h3>Study-buddy chatbot (Future project)</h3>
-                    <p>A RAG-system based chatbot that uses-provided pdfs to help students understand them.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">RAG systems</span>
-                        <span class="tech-tag">Llamaindex</span>
-                    </div>
-                    <a href="#" class="project-link">View Project →</a>
-                </div>
-                -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section" id="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <span>📧</span>
-                        <span>lukasjanusauskaslj@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <span>📱</span>
-                        <span>+37064840994</span>
-                    </div>
-                </div>
-                <div class="contact-links">
+    <main class="container">
+        <!-- About me -->
+        <div class="about" id="about">
+            <div class="photo"><img src="imgs/profile.png" alt="Portrait of Lukas Janušauskas"></div>
+            <div>
+                <h1>Lukas Janušauskas</h1>
+                <div class="role">Data Scientist and Engineer</div>
+                <p>I build forecasting models and the data pipelines behind them. I work at Improm AI, a Swiss research startup, and study Data Science at Vilnius University.</p>
+                <p>I am looking for <span class="todo">[ADD: type of role, location or remote, and start date]</span></p>
+                <p class="links">
+                    <a href="imgs/CV_Lukas_Janu%C5%A1auskas_en-5.pdf">CV (PDF)</a>
+                    <a href="https://github.com/lukasjanusauskas">GitHub</a>
                     <a href="https://www.linkedin.com/in/lukas-janu%C5%A1auskas-6576392b1/">LinkedIn</a>
-                    <a href="imgs/CV_Lukas_Janušauskas_en.pdf">Resume</a>
-                </div>
+                </p>
             </div>
         </div>
-    </section>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+        <!-- Personal projects -->
+        <section id="projects">
+            <h2>Personal projects</h2>
+            <p class="intro">Projects that go from collecting the data to showing the results.</p>
+            <div class="grid">
+                <article class="card">
+                    <img class="shot" src="imgs/projects/education-dashboard.jpg" alt="Power BI dashboard with a map of Europe and charts about education levels">
+                    <h3>Education in Europe</h3>
+                    <p>I looked at how education is linked to work across European countries, using open data from Eurostat and UNESCO. The share of people with higher education had a stronger link to how many people are in the job market than lower levels of education did.</p>
+                    <p class="tools"><b>Tools:</b> Python (pandas), Power BI</p>
+                    <p class="more"><a href="education-project/education-project.html">See the analysis and dashboard</a></p>
+                </article>
+                <article class="card">
+                    <img class="shot whole" src="imgs/projects/forex-pipeline.png" alt="Diagram of the first pipeline steps: import, clean and combine three data sources">
+                    <h3>Currency exchange rates</h3>
+                    <p>A data pipeline that collects exchange rates and economic data, cleans them and stores them in one database. The data is used in a forecasting model and a dashboard.</p>
+                    <p><span class="todo">[ADD: main result, e.g. how accurate the forecast was]</span></p>
+                    <p class="tools"><b>Tools:</b> Airflow, Docker, PostgreSQL, XGBoost, Plotly Dash</p>
+                    <p class="more"><a href="https://github.com/lukasjanusauskas/forex">See the code on GitHub</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- University projects -->
+        <section id="university">
+            <h2>University projects</h2>
+            <p class="intro">Selected course projects from my Data Science degree at Vilnius University. The code is public, but most of the notes in it are in Lithuanian.</p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Testing a small language model</h3>
+                    <p>An experiment on how well a small language model can find place names in articles. We changed six settings, such as the prompt language and the number of examples, and measured how each one affected accuracy.</p>
+                    <p><span class="todo">[ADD: main finding, and which part you did]</span></p>
+                    <p class="tools"><b>Team project. Tools:</b> Python, R, Qwen3-4B</p>
+                    <p class="more"><a href="https://github.com/lukasjanusauskas/eksperimentu_plan_projektas">See the code on GitHub</a></p>
+                </article>
+                <article class="card">
+                    <h3>App for a tutoring business</h3>
+                    <p>A web app where tutors and students can manage lessons, payments, reviews and messages. It uses several types of databases, and a data warehouse for reports.</p>
+                    <p><span class="todo">[ADD: which part you did]</span></p>
+                    <p class="tools"><b>Team project. Tools:</b> Python (Flask), MongoDB, Cassandra, Neo4j, ClickHouse</p>
+                    <p class="more"><a href="https://github.com/lukasjanusauskas/mendl-tutors">See the code on GitHub</a></p>
+                </article>
+                <article class="card">
+                    <h3>Faster model training</h3>
+                    <p>I split the training of a random forest model across several processes on the university's computing cluster. With five processes it ran about 4.5 times faster than with one.</p>
+                    <p class="tools"><b>Individual project. Tools:</b> Python, scikit-learn, MPI</p>
+                    <p class="more"><a href="https://github.com/lukasjanusauskas/rf-mpi">See the code on GitHub</a></p>
+                </article>
+                <article class="card">
+                    <h3>Who buys in an online shop?</h3>
+                    <p>We used about 10,500 visits to an online shop to predict which ones end in a purchase. We compared three regression models. Logistic regression worked best, with an F1 score of 0.65.</p>
+                    <p class="tools"><b>Team project. Tools:</b> R</p>
+                    <p class="more"><a href="https://github.com/lukasjanusauskas/reg_analize">See the code on GitHub</a></p>
+                </article>
+                <article class="card">
+                    <h3>How different ships move</h3>
+                    <p>We compared ship types by their routes, speed and turning, and trained models to tell the types apart. Speed was the most useful piece of information.</p>
+                    <p class="tools"><b>Team project. Tools:</b> Python, scikit-learn, XGBoost</p>
+                    <p class="more"><a href="https://github.com/lukasjanusauskas/ais-duomenu-vizualizavimas">See the code on GitHub</a></p>
+                </article>
+                <article class="card">
+                    <h3>Trust in Lithuania</h3>
+                    <p>A study of survey answers from the European Social Survey. It looks at how trust in other people, trust in the police and courts, and satisfaction with democracy are connected.</p>
+                    <p><span class="todo">[ADD: main finding, and which part you did]</span></p>
+                    <p class="tools"><b>Team project. Tools:</b> R</p>
+                    <p class="more"><a href="https://github.com/lukasjanusauskas/daugiamat_stat_ben_mart_lukas">See the code on GitHub</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Research -->
+        <section id="research">
+            <h2>Research and papers</h2>
+            <p class="intro">Finding ships that drag their anchors in the Baltic Sea. Vilnius University, March 2025 to present.</p>
+
+            <div class="research">
+                <div>
+                    <p>A ship that drags its anchor along the seabed can damage cables and pipelines. I work on a method that finds these ships from their movement data and the weather.</p>
+                    <p>The model learns how ships normally move. When a ship moves in a way the model does not expect, it is marked for a closer look.</p>
+                    <p>The method found the known cases of the ships <b>Eagle S</b> and <b>Yi Peng 3</b>, with few false alarms. The models are also cheap to run, so the method can be used in practice.</p>
+                    <p><span class="todo">[ADD: false alarm rate, and whether Melkart-5 should be listed too]</span></p>
+                    <p class="tools"><b>Tools:</b> Python, PySpark, XGBoost, LSTM neural networks</p>
+                </div>
+                <figure>
+                    <img src="imgs/projects/yi-peng-3-course.png" alt="Line chart of the change in course of the ship Yi Peng 3 on 18 November 2024. The line is almost flat, except for large swings around 09:00.">
+                    <figcaption>Change in the course (COG) of the ship Yi Peng 3 on 18 November 2024. The large swings are from when the anchor was being raised.</figcaption>
+                </figure>
+            </div>
+
+            <h3 class="subhead">Progress so far</h3>
+            <ol class="timeline">
+                <li>
+                    <div class="when">March 2025</div>
+                    <p>Started as a student researcher at Vilnius University.</p>
+                </li>
+                <li>
+                    <div class="when">2025</div>
+                    <p>Presented our work on finding unusual ship movement at the DAMSS conference.</p>
+                </li>
+                <li>
+                    <div class="when">May 2026</div>
+                    <p>Finished my coursework paper, which compares traditional machine learning with neural networks for this task. <a href="https://github.com/lukasjanusauskas/lukas-jan-kursinis-projektas">See the code on GitHub</a></p>
+                </li>
+                <li>
+                    <div class="when">2026</div>
+                    <p>Published a paper on finding anchor dragging at the IEEE ITMS conference in Riga.</p>
+                </li>
+                <li class="open">
+                    <div class="when">Now</div>
+                    <p><span class="todo">[ADD: what you are working on now]</span></p>
+                </li>
+                <li class="open">
+                    <div class="when">Next</div>
+                    <p><span class="todo">[ADD: next step, e.g. bachelor's thesis or next paper, with a date]</span></p>
+                </li>
+            </ol>
+
+            <h3 class="subhead">Papers and conferences</h3>
+            <ul class="papers">
+                <li>
+                    <h3>Unsupervised Machine Learning Method to Detect Vessel Anchor Dragging Cases in the Baltic Sea</h3>
+                    <p class="meta">L. Janušauskas, R. Jurkus, J. Venskus. IEEE ITMS 2026, Riga.</p>
+                    <p><a href="https://doi.org/10.1109/ITMS71583.2026.11777850">Read the paper</a></p>
+                </li>
+                <li>
+                    <h3>Detecting Maritime Anomalies Using LSTM and XGBoost Quantile Regression-Powered Prediction Interval Models and Dynamic Thresholding</h3>
+                    <p class="meta">L. Janušauskas, R. Jurkus, J. Venskus. 16th DAMSS conference, 2025.</p>
+                    <p><span class="todo">[ADD: link to the abstract, poster or slides]</span></p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience">
+            <h2>Experience</h2>
+            <p class="intro">Work, education and skills.</p>
+
+            <div class="job">
+                <div class="meta">August 2025 to present</div>
+                <div>
+                    <h3>Data Engineer and Scientist, <a href="https://www.improm.ai">Improm AI</a></h3>
+                    <ul>
+                        <li>Build models that forecast electricity prices, gas use and commodity exports.</li>
+                        <li>Set up and monitor cloud services in Azure. Cut cloud costs by more than 20%.</li>
+                        <li>Designed databases for analysis, including one for weather data. Made the stored data 9 times smaller.</li>
+                        <li>Maintain the pipelines for data collection and automated trading. Added monitoring, error detection and automatic releases (CI/CD).</li>
+                        <li>Mentored an intern for 6 weeks, from first look at the data to a working forecasting model. <a href="https://lnkd.in/p/dnmCTBy2">Read the intern's post</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="meta">March 2025 to present</div>
+                <div>
+                    <h3>Student Researcher, Vilnius University</h3>
+                    <p>Help design the method and experiments for finding ships that drag their anchors. <a href="#research">See the research</a></p>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="meta">October 2023 to June 2025</div>
+                <div>
+                    <h3>Math Tutor, Corepetitus</h3>
+                    <p>Taught 10th and 11th grade students and explained difficult ideas in simple words.</p>
+                </div>
+            </div>
+
+            <h3 class="subhead">Education</h3>
+            <div class="job">
+                <div class="meta">2023 to 2027</div>
+                <div>
+                    <h3>BSc Data Science, Vilnius University</h3>
+                    <p>Average grade: 9.92 out of 10. Received a <a href="https://lnkd.in/p/dXzCUrwK">€1,000 scholarship from Coherent Solutions</a> for my first-year results.</p>
+                </div>
+            </div>
+
+            <h3 class="subhead">Skills</h3>
+            <dl class="skills">
+                <dt>Programming</dt>
+                <dd>Python, R, SQL (MS SQL, PostgreSQL), Git</dd>
+                <dt>Data science</dt>
+                <dd>Forecasting, anomaly detection, explainable AI, XGBoost, LSTM, Prophet, scikit-learn, TensorFlow</dd>
+                <dt>Data engineering</dt>
+                <dd>Data warehouses, PySpark, Dask, Airflow, NoSQL, Docker, Azure, CI/CD (Azure DevOps)</dd>
+                <dt>Dashboards</dt>
+                <dd>Power BI, Tableau</dd>
+                <dt>Languages</dt>
+                <dd>Lithuanian (native), English (C1)</dd>
+            </dl>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <h2>Contact</h2>
+            <div class="cols">
+                <div>
+                    <h3>Lukas Janušauskas</h3>
+                    <ul>
+                        <li>Data Scientist and Engineer</li>
+                        <li><span class="todo">[ADD: city, country]</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Get in touch</h3>
+                    <ul>
+                        <li><a href="mailto:lukasjanusauskaslj@gmail.com">lukasjanusauskaslj@gmail.com</a></li>
+                        <li><a href="tel:+37064840994">+370 648 40994</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Links</h3>
+                    <ul>
+                        <li><a href="imgs/CV_Lukas_Janu%C5%A1auskas_en-5.pdf">CV (PDF)</a></li>
+                        <li><a href="https://www.linkedin.com/in/lukas-janu%C5%A1auskas-6576392b1/">LinkedIn</a></li>
+                        <li><a href="https://github.com/lukasjanusauskas">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="credit">This page was built with help from Claude Opus 5.6 by Anthropic.</p>
+        </div>
+    </footer>
 </body>
 </html>
